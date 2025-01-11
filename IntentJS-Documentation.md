@@ -11,7 +11,7 @@ This package is studied to be compatible only with CJS, as per the framework com
 
 It can be imported in the following ways:
 
-```js
+```typescript
 /** Registering Service inside: app/boot/sp/app.ts **/
 /** Use require or import as a CJS TS */
 const { v1: { Registration: { Service: RegistrationService }} } = require("intent-passkit-webservice");
@@ -63,7 +63,7 @@ export class HttpKernel extends Kernel {
 
 > [!NOTE]
 > In order to change the prefix of the where Apple will be going to send you requests, a new controller must be created and it can extend the provided one. Like this:
-> ```js
+> ```typescript
 > const { v1: { List } } = require("intent-passkit-webservice");
 > const { Controller } = require("@intentjs/core");
 > 
