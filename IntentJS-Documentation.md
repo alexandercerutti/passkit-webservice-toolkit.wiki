@@ -79,7 +79,7 @@ export class HttpKernel extends Kernel {
 >
 > Please note as well that providing a `service` parameter is required as per library service injection inside the controller.
 >
-> Once a controller has been extended, you'll need to specify it inside your `app/http/kernel.ts` file, like above.
+> Once a controller has been extended, you'll need to register it inside your `app/http/kernel.ts` file, like above, instead of the one from the library.
 
 Each service accepts some mandatory callbacks, which are required by the controller to work. If not provided, the router will throw a `ServiceMethodNotReplacedError`.
 
