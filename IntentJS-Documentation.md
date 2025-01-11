@@ -5,7 +5,7 @@ Before using this library, a look at the Apple [Documentation for Wallet webserv
 
 ### Controllers and Services
 
-Each endpoint documented by Apple in its documentation is a couple of Controller and Service, as you might not want add all of them, or add them conditionally based on the environment. All the entry points expose a property `Controller` and a property `Service`, as per the example below. They are also organized by endpoint version and by endpoint name.
+Each endpoint documented by Apple in its documentation is a couple of `Controller` and `Service`, as you might not want add all of them, or add them conditionally based on the environment. All the entry points expose a property `Controller` and a property `Service`, as per the example below. They are also organized by endpoint version and by endpoint name.
 
 This package is studied to be compatible only with CJS, as per the framework compiles only in CJS through SWC (at this moment).
 
@@ -61,8 +61,25 @@ export class HttpKernel extends Kernel {
 }
 ```
 
-> [!WARNING]  
-> Custom prefixes are now allowed in this very moment as per a lack of a dynamic configurability on IntentJS. It can be done through the usage of `@Controller()`, however **maybe** current controllers can be extended. This has not been tested.
+> [!NOTE]
+> In order to change the prefix of the where Apple will be going to send you requests, a new controller must be created and it can extend the provided one. Like this:
+> ```js
+> const { v1: { List } } = require("intent-passkit-webservice");
+> const { Controller } = require("@intentjs/core");
+> 
+> @Controller("/pass")
+> export default class ExtendedListController extends List.Controller {
+>	constructor(service: List.Service) {
+>		super(service);
+>	}
+> }
+> ```
+>
+> Please note that once a controller will get extended, all the other controllers will have to be extended, as the path you see `/pass`, is sent through the property `webServiceURL` in the `pass.json` when a pass is generated. Failing to override all the controllers, will make some services and controllers unreachable.
+>
+> Please note as well that providing a `service` parameter is required as per library service injection inside the controller.
+>
+> Once a controller has been extended, you'll need to specify it inside your `app/http/kernel.ts` file, like above.
 
 Each service accepts some mandatory callbacks, which are required by the controller to work. If not provided, the router will throw a `ServiceMethodNotReplacedError`.
 
