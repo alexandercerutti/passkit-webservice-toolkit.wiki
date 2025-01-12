@@ -109,7 +109,7 @@ This wraps both device registration and unregistration endpoints, as they are co
 - `onRegister` (_mandatory_)
 
 ```ts
-onRegister(deviceLibraryIdentifier: string, passTypeIdentifier: string, serialNumber: string): PromiseLike<boolean>;
+onRegister(deviceLibraryIdentifier: string, passTypeIdentifier: string, serialNumber: string, pushToken: string): PromiseLike<boolean>;
 ```
 
 - `onUnregister` (_mandatory_)
