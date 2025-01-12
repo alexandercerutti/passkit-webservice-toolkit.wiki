@@ -64,6 +64,45 @@ In order to let you implement your own token validation logic, some middlewares 
 
 A light validation is performed directly by the middlewares by looking at the Authorization Schema for it to be `ApplePass`.
 
+### Using with NestJS
+
+This package is fully compatible with a NestJS application that uses `@nestjs/express-adapter` (the default). Middlewares can be imported as specified above in the `src/main.ts` file, in the `boostrap()` function, where the app gets created.
+
+```ts
+/** src/main.ts **/
+
+async function bootstrap() {
+	const app = await NestFactory.create(AppModule);
+
+	app.use(
+		"/pass", /** Custom prefix, if desired **/
+		(await import("express-passkit-webservice/v1/registration.js")).default({
+			async onRegister(
+				deviceLibraryIdentifier,
+				passTypeIdentifier,
+				serialNumber,
+				pushToken,
+			) {
+				/** Your implementation **/
+			},
+			async onUnregister(
+				deviceLibraryIdentifier,
+				passTypeIdentifier,
+				serialNumber,
+			) {
+				/** Your implementation **/
+			},
+			async tokenVerifier(token) {
+				console.log("Verifying token", token);
+				return true;
+			},
+		}),
+	);
+
+	await app.listen(process.env.PORT ?? 3000);
+}
+```
+
 ___
 
 ### `Registration`
