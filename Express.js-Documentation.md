@@ -66,7 +66,7 @@ A light validation is performed directly by the middlewares by looking at the Au
 
 ### Using with NestJS
 
-This package is fully compatible with a NestJS application that uses `@nestjs/express-adapter` (the default). Middlewares can be imported as specified above in the `src/main.ts` file, in the `boostrap()` function, where the app gets created.
+This package is fully compatible with a NestJS application that uses `@nestjs/platform-express` (the default). Middlewares can be imported as specified above in the `src/main.ts` file, in the `boostrap()` function, where the app gets created.
 
 ```ts
 /** src/main.ts **/
