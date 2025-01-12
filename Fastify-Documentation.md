@@ -43,6 +43,38 @@ In order to let you validate your own token, some plugins allow you to specify a
 
 A light validation is performed directly by the plugins by looking at the Authorization Schema for it to be `ApplePass`.
 
+### Using with NestJS
+
+This package is fully compatible with a NestJS application that uses `@nestjs/platform-fastify`. Plugins can be imported as specified above in the `src/main.ts` file, in the `boostrap()` function, where the app gets created.
+
+However, **the plugin signature might conflict** as NestJS still uses `fastify@v4` while this package uses `fastify@v5`. It is fully safe, in this case, to use `// @ts-ignore` as showed below. You will still have access to full intellisense auto-completion. The suggestion is to import on top the plugin in order to reduce noise.
+
+```ts
+/** src/main.ts **/
+
+import LogPlugin from "fastify-passkit-webservice/v1/log.js";
+
+async function bootstrap() {
+	const app = await NestFactory.create<NestFastifyApplication>(
+		AppModule,
+		new FastifyAdapter(),
+	);
+
+	app.register(
+		// @ts-ignore
+		LogPlugin,
+		{
+			onIncomingLogs(logs) {
+				/** Your implementation */
+			},
+		},
+	);
+
+	await app.listen(process.env.PORT ?? 3000);
+}
+```
+
+
 ___
 
 ### `Registration`
