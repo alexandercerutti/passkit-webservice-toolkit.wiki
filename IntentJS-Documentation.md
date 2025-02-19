@@ -149,6 +149,10 @@ This wraps the request for a Pass update made by Apple Wallet on two occasions:
 Generate your pass when this callback is received.
 You can use whatever system you want to generate a pass, but you might find [passkit-generator](https://github.com/alexandercerutti/passkit-generator) interesting for this.
 
+Returning `undefined` will make the call to return `HTTP 304`, as per [Apple (legacy) documentation](https://web.archive.org/web/20221113111320/https://developer.apple.com/library/archive/documentation/PassKit/Reference/PassKit_WebService/WebService.html#//apple_ref/doc/uid/TP40011988). Otherwise, `HTTP 200` will be returned.
+
+Returning something else, except `undefined` and `Uint8Array` will make the call to return `HTTP 500`.
+
 ```ts
 onUpdateRequest(passTypeIdentifier: string, serialNumber: string): PromiseLike<Uint8Array>;
 ```
