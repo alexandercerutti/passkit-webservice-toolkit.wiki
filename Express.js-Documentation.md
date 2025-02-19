@@ -178,6 +178,8 @@ You can use whatever system you want to generate a pass, but you might find [pas
 
 Returning `undefined` will make the call to return `HTTP 304`, as per [Apple (legacy) documentation](https://web.archive.org/web/20221113111320/https://developer.apple.com/library/archive/documentation/PassKit/Reference/PassKit_WebService/WebService.html#//apple_ref/doc/uid/TP40011988). Otherwise, `HTTP 200` will be returned.
 
+Returning something else, except `undefined` and `Uint8Array` will make the call to return `HTTP 500`.
+
 ```ts
 onUpdateRequest(passTypeIdentifier: string, serialNumber: string): PromiseLike<Uint8Array | undefined>;
 ```
